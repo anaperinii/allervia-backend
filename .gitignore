@@ -37,12 +37,12 @@ lerna-debug.log*
 
 # dotenv environment variable files
 .env
-.env.development.local
-.env.test.local
-.env.production.local
+.env.development
+.env.test
+.env.production
 .env.local
-.env.demo.local
-.env.compose.local
+.env.demo
+.env.compose
 /artifacts/
 scripts/.demo-credentials.local.json
 
