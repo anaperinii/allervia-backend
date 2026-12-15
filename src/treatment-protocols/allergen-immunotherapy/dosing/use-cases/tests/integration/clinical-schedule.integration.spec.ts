@@ -250,7 +250,7 @@ describe('Clinical schedule and metrics - Integration', () => {
       },
       physician,
     );
-    
+
     const DAY_MS = 24 * 60 * 60 * 1000;
     const futureDose = new Date(Date.now() + 30 * DAY_MS).toISOString();
     const rangeEnd = new Date(Date.now() + 60 * DAY_MS).toISOString();
