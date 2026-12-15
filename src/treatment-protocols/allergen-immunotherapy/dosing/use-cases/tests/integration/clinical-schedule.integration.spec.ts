@@ -250,13 +250,17 @@ describe('Clinical schedule and metrics - Integration', () => {
       },
       physician,
     );
+    
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const futureDose = new Date(Date.now() + 30 * DAY_MS).toISOString();
+    const rangeEnd = new Date(Date.now() + 60 * DAY_MS).toISOString();
     await create.execute(
-      createInput(physician, 'Futuro', '2026-12-01T13:00:00Z'),
+      createInput(physician, 'Futuro', futureDose),
       physician,
     );
 
     const year = await schedule.metrics(
-      { from: '2026-01-01T00:00:00-03:00', to: '2026-12-31T23:59:59-03:00' },
+      { from: '2026-01-01T00:00:00-03:00', to: rangeEnd },
       physician,
     );
     expect(year.applications.total).toBe(2);
